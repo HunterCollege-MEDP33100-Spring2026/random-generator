@@ -1,13 +1,19 @@
 var express = require('express');
 var router = express.Router();
 
-router.get('/', function (req, res, next) {
-    // 1. Read the data.json file
-    // 2. Pick a random item from the data.json list
-    // 3. Render the index.hbs template with the random item.
+// get the local JSON file
+var data = require('../data/data.json');
 
+router.get('/', function (req, res, next) {
+    // pick a random number based on the length of the array
+    var randomIndex = Math.floor(Math.random() * data.length);
+
+    // use that random number to pick one item from the JSON file
+    var randomItem = data[randomIndex];
+
+    // send that random item into index.hbs
     res.render('index', {
-        // your variables go here
+        item: randomItem
     });
 });
 
